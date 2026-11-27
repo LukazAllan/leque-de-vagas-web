@@ -1,42 +1,22 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
+# dependências
+node_modules
 
 # next.js
-/.next/
-/out/
+.next/
+out/
 
-# production
-/build
+# typescript
+next-env.d.ts
+*.tsbuildinfo
 
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
+# env
+.env*.local
 
 # vercel
 .vercel
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-node_modules/
+# prisma (aula 06): o banco da sua máquina e o endereço dele não vão para o Git.
+# A pasta prisma/migrations/ vai — é o histórico de como a tabela chegou aqui.
+.env
+*.db
+*.db-journal
