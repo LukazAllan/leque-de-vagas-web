@@ -1,5 +1,13 @@
 "use server";
 import { z } from "zod";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { buscarEmpresa, guardarVaga } from "@/lib/api";
+import { EsquemaDaVaga } from "@/lib/esquemas";
+import { porCampo, valoresDe } from "@/lib/formulario";
+import type { Estado, Vaga } from "@/lib/tipos";
+import { podePublicar } from "@/lib/permissoes";
+import { usuarioAtual } from "@/lib/sessao"; 
 
 export type EstadoCriacaoVaga = {
     ok: boolean;
@@ -18,7 +26,45 @@ const FormVaga = z.object({
     descricao: z.string().min(5, "A descrição espera mais que cinco caracteres")
 });
 
-export async function criarVaga(
+export async function criarVaga(estadoAnterior: Estado, dados: FormData): Promise<Estado> {
+  const valores = valoresDe(dados);
+  const quem = await usuarioAtual();
+  if (!podePublicar(quem)) {                                 
+    return {                                                 
+      ok: false,                                             
+      erros: {},                                             
+      valores,                                               
+      mensagem: "Só quem publica por uma empresa pode abrir vaga.",
+    };                                                       
+  }                                                          
+    
+
+  const analise = EsquemaDaVaga.safeParse(Object.fromEntries(dados));
+  if (!analise.success) {
+    return { ok: false, erros: porCampo(analise.error), valores };
+  }
+
+   const empresa = await buscarEmpresa(quem.empresaSlug);
+  if (!empresa) {
+    return { ok: false, erros: { empresaSlug: "Essa empresa não está cadastrada." }, valores };
+  }
+
+  const vaga: Vaga = {
+    ...analise.data,
+    id: crypto.randomUUID(),
+    empresa: empresa.nome,
+    empresaSlug: empresa.slug,
+  };
+  await guardarVaga(vaga);
+
+  revalidatePath("/");
+  revalidatePath("/vagas");
+  revalidatePath("/empresas");
+  revalidatePath(`/empresas/${empresa.slug}`);
+  
+  redirect(`/vagas/${vaga.id}`);
+}
+/* export async function criarVaga(
     _estadoAnterior: EstadoCriacaoVaga,
     dados: FormData
 ): Promise<EstadoCriacaoVaga> {
@@ -36,4 +82,4 @@ export async function criarVaga(
     const data = analise.data
     console.log(`form diz: ${JSON.stringify(data)}`);
     return { ok: true, erros: [], mensagem: "Informações recebidas." };
-}
+} */
