@@ -1,11 +1,16 @@
 'use client';
 import { useActionState } from "react";
 import { criarVaga, type EstadoCriacaoVaga } from "./acoes";
+import type { Metadata } from "next";
+import { listarEmpresas } from "@/lib/api";
+import FormularioDeVaga from "./formulario";
+export const metadata: Metadata = { title: "Publicar vaga · Leque de Vagas" };
 
 const INICIAL: EstadoCriacaoVaga = { ok: false, erros: [], mensagem: "" };
 
-export default function NovaVaga() {
+export async default function NovaVaga() {
   const [estado, acaoDoForm, pendente] = useActionState(criarVaga, INICIAL);
+  const empresas = await listarEmpresas();
   return (
     <div className="form-vaga-page">
       <p className="form-vaga-eyebrow">Compartilhe uma oportunidade</p>
@@ -14,6 +19,11 @@ export default function NovaVaga() {
         Conte os detalhes da oportunidade para ajudar as pessoas certas a
         encontrarem o próximo passo da carreira.
       </p>
+
+      <section>
+        <h1>Publicar uma vaga</h1>
+        <FormularioDeVaga empresas={empresas} />
+      </section>
 
       <form className="form-vaga" action={acaoDoForm}>
         <div className="form-vaga-grid">
