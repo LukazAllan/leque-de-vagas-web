@@ -38,7 +38,9 @@ export default async function EditarEmpresa({ params }: Props) {
       <h1>Editar {empresa.nome}</h1>
       <FormularioDaEmpresa empresa={empresa} />
       <p>
-        <Link href={`/empresas/${empresa.slug}`}>← ver o perfil público</Link>
+        <Link href={`/empresas/${empresa.slug}`}>Ver o perfil público</Link>
+        {" · "}
+        <Link href="/painel">Voltar para a sua área</Link>
       </p>
     </section>
   );

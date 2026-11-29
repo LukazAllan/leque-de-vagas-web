@@ -56,10 +56,7 @@ export const EsquemaDaEmpresa = z.object({
 // ─── FRENTE 3 · candidatura ─────────────────────────────────────────────
 export const EsquemaDaCandidatura = z.object({
   vagaId: z.string("Vaga não informada.").min(1, "Vaga não informada."),
-  nome: z.string("Diga o seu nome completo.").trim().min(3, "Diga o seu nome completo."),
-  email: z.email("Esse e-mail não parece válido."),
-  // A lista chega pelo dados.getAll("habilidades") — veja a ação. A regra
-  // da aula 03 ("ao menos uma") continua existindo: só mudou de lado.
+
   habilidades: z.array(z.string()).min(1, "Escolha ao menos uma habilidade."),
 });
 
@@ -68,4 +65,19 @@ export const EsquemaDaCandidatura = z.object({
 // chega igual pelo POST, e é o mesmo caminho de qualquer outro dado.
 export const EsquemaDeArquivar = z.object({
   id: z.string("Vaga não informada.").min(1, "Vaga não informada."),
+});
+// ─── AULA 07 · entrar e criar conta ─────────────────────────────────────
+export const EsquemaDoLogin = z.object({
+  email: z.email("Esse e-mail não parece válido."),
+  senha: z.string("Digite a senha.").min(1, "Digite a senha."),
+});
+
+// Repare no que NÃO está aqui: o papel. Quem se cadastra pelo site é
+// candidata, e quem decide isso é a ação.
+export const EsquemaDoCadastro = z.object({
+  nome: z.string("Diga o seu nome completo.").trim().min(3, "Diga o seu nome completo."),
+  email: z.email("Esse e-mail não parece válido."),
+  senha: z
+    .string("A senha precisa de pelo menos 8 caracteres.")
+    .min(8, "A senha precisa de pelo menos 8 caracteres."),
 });

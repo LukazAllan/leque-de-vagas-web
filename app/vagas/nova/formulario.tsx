@@ -4,9 +4,8 @@ import { useActionState } from "react"; // REACT (era react-dom antes do 19)
 import { criarVaga } from "./acoes";
 import BotaoDeEnviar from "@/components/BotaoDeEnviar";
 import { ESTADO_INICIAL } from "@/lib/tipos";
-import type { Empresa } from "@/lib/tipos";
 
-export default function FormularioDeVaga({ empresas }: { empresas: Empresa[] }) {
+export default function FormularioDeVaga() {
 
   const [estado, acaoDoForm] = useActionState(criarVaga, ESTADO_INICIAL);
   const { valores, erros } = estado;
@@ -18,19 +17,6 @@ export default function FormularioDeVaga({ empresas }: { empresas: Empresa[] }) 
         <input name="titulo" defaultValue={valores.titulo} />
       </label>
       {erros.titulo && <p className="erro">{erros.titulo}</p>}
-
-      <label>
-        Empresa
-        <select name="empresaSlug" defaultValue={valores.empresaSlug ?? ""}>
-          <option value="">Escolha…</option>
-          {empresas.map((e) => (
-            <option key={e.slug} value={e.slug}>
-              {e.nome}
-            </option>
-          ))}
-        </select>
-      </label>
-      {erros.empresaSlug && <p className="erro">{erros.empresaSlug}</p>}
 
       <label>
         Área
@@ -66,6 +52,12 @@ export default function FormularioDeVaga({ empresas }: { empresas: Empresa[] }) 
       </label>
 
       <BotaoDeEnviar>Publicar vaga</BotaoDeEnviar>
+            {/* A recusa que não é de campo nenhum — "você não pode publicar". */}
+      {estado.mensagem && (
+        <p role="alert" className="erro">
+          {estado.mensagem}
+        </p>
+      )}
     </form>
   );
 }

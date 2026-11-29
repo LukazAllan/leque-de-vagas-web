@@ -8,16 +8,9 @@ import type { Vaga } from "@/lib/tipos";
 
 const HABILIDADES = ["HTML", "CSS", "JavaScript", "React", "SQL"];
 
-/**
- * A candidatura, de `onSubmit` para `action` (aula 05).
- *
- * Na aula 03 eram cinco useState, um preventDefault e um "enviada" que só
- * existia nesta aba. Agora o dado vai para o servidor, e o formulário
- * funciona até com o JavaScript desligado.
- */
 export default function FormularioDeCandidatura({ vaga }: { vaga: Vaga }) {
   const [estado, acaoDoForm] = useActionState(enviarCandidatura, ESTADO_INICIAL);
-  const { valores, erros } = estado;
+
 
   // A tela de sucesso da aula 03 continua existindo. O que mudou é quem a
   // liga: era um useState local, agora é o `ok` que veio do servidor.
@@ -37,37 +30,24 @@ export default function FormularioDeCandidatura({ vaga }: { vaga: Vaga }) {
           que é uma coisa que ela já podia fazer clicando. */}
       <input type="hidden" name="vagaId" value={vaga.id} />
 
-      {/* Sem value, sem onChange, sem useState: o campo voltou a ser NÃO
-          CONTROLADO, e é o <form> que sabe o que tem dentro dele. */}
-      <label>
-        Nome completo
-        <input name="nome" autoComplete="name" defaultValue={valores.nome} />
-      </label>
-      {erros.nome && <p className="erro">{erros.nome}</p>}
-
-      <label>
-        E-mail
-        <input name="email" type="email" autoComplete="email" defaultValue={valores.email} />
-      </label>
-      {erros.email && <p className="erro">{erros.email}</p>}
+      <p className="numeros">Você se candidata com o nome e o e-mail da sua conta.</p>
 
       {/* A LISTA. Vários checkboxes com o MESMO name — do outro lado,
           dados.getAll("habilidades"). É a forma que funciona sem JS. */}
-      <fieldset>
-        <legend>Habilidades</legend>
+      <fieldset><legend>Habilidades</legend>
         {HABILIDADES.map((h) => (
           <label key={h} className="caixa">
             <input
               type="checkbox"
               name="habilidades"
               value={h}
-              defaultChecked={valores.habilidades?.split(",").includes(h)}
+              defaultChecked={estado.valores.habilidades?.split(",").includes(h)}
             />
             {h}
           </label>
         ))}
       </fieldset>
-      {erros.habilidades && <p className="erro">{erros.habilidades}</p>}
+      {estado.erros.habilidades && <p className="erro">{estado.erros.habilidades}</p>}
 
       <BotaoDeEnviar>Enviar candidatura</BotaoDeEnviar>
       {estado.mensagem && (

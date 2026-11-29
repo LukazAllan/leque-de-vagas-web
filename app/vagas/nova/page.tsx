@@ -1,12 +1,17 @@
 'use client';
 import { useActionState } from "react";
+import Link from "next/link";
 import { criarVaga, type EstadoCriacaoVaga } from "./acoes";
 import type { Metadata } from "next";
 import { listarEmpresas } from "@/lib/api";
 import FormularioDeVaga from "./formulario";
-export const metadata: Metadata = { title: "Publicar vaga · Leque de Vagas" };
+import { buscarEmpresa } from "@/lib/api";
+import { podePublicar } from "@/lib/permissoes";
+import { usuarioAtual } from "@/lib/sessao";
 
 const INICIAL: EstadoCriacaoVaga = { ok: false, erros: [], mensagem: "" };
+export const metadata: Metadata = { title: "Publicar vaga · Leque de Vagas" };
+
 
 export async default function NovaVaga() {
   const [estado, acaoDoForm, pendente] = useActionState(criarVaga, INICIAL);
@@ -105,5 +110,36 @@ export async default function NovaVaga() {
         </div>
       </form>
     </div>
+  );
+}
+export default async function PublicarVaga() {
+  /* A TELA pergunta a regra para decidir o que desenhar. É CONVENIÊNCIA:
+     poupa a candidata de preencher um formulário que vai ser recusado. A
+     tranca é a mesma regra, dentro da ação (aula 07, LAB 4). */
+  const quem = await usuarioAtual();
+
+  if (!podePublicar(quem)) {
+    return (
+      <section>
+        <h1>Publicar uma vaga</h1>
+        <p>Só quem publica por uma empresa pode abrir vaga aqui.</p>
+        <p>
+          <Link href="/vagas">← todas as vagas</Link>
+        </p>
+      </section>
+    );
+  }
+
+  // A empresa é a da sessão: a página só mostra por qual se publica.
+  const empresa = await buscarEmpresa(quem.empresaSlug);
+
+  return (
+    <section>
+      <h1>Publicar uma vaga</h1>
+      <p className="numeros">
+        Publicando pela <strong>{empresa?.nome ?? quem.empresaSlug}</strong>.
+      </p>
+      <FormularioDeVaga />
+    </section>
   );
 }
