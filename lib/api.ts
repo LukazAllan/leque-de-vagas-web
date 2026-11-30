@@ -152,12 +152,33 @@ export async function emailJaTemConta(email: string) {
 }
 
 
-// ─── ESCRITA ────────────────────────────────────────────────────────────
-// Nenhuma delas é `async`, porque escrever em memória não espera nada. Pôr
-// `async` agora "para já ficar parecido com banco" é adivinhar o futuro; na
-// aula 06 o TypeScript aponta cada chamada que passa a precisar de await.
+export async function listarVagasDoAutor(autorId: string) {
+  return prisma.vaga.findMany({
+    where: { autorId, arquivada: false },
+    orderBy: { criadaEm: "desc" },
+    select: { id: true, titulo: true, _count: { select: { candidaturas: true } } },
+  });
+}
 
-/** A vaga nasce com dono — e o dono é argumento, não campo do formulário. */
+/** As candidaturas de UMA pessoa, com o título da vaga. */
+export async function listarCandidaturasDe(pessoaId: string) {
+  return prisma.candidatura.findMany({
+    where: { pessoaId },
+    orderBy: { criadaEm: "desc" },
+    select: {
+      id: true,
+      criadaEm: true,
+      vaga: { select: { id: true, titulo: true, empresa: true } },
+    },
+  });
+}
+
+/** Só para a mensagem do cadastro: a tranca de verdade é o @unique. */
+export async function emailJaTemConta(email: string) {
+  const achada = await prisma.pessoa.findUnique({ where: { email }, select: { id: true } });
+  return achada !== null;
+}
+
 export async function guardarVaga(vaga: Vaga, autorId: string) {
   await prisma.vaga.create({ data: { ...vaga, autorId } });
 }
@@ -189,9 +210,7 @@ export async function guardarEmpresa(empresa: Empresa) {
     create: empresa,
   });
 }
-/*Aula07 · ────────────────────────────────────────────────
-/** O papel é argumento — quem escolhe é a ação, nunca o formulário. */
-/*Novo*/
+
 export async function guardarPessoa(pessoa: {
   nome: string;
   email: string;
