@@ -35,7 +35,7 @@ export default async function Painel() {
       {/* Secundário: botão primário é um por tela, e aqui quem manda é o
           conteúdo. */}
       <form action={sair} className="mt-8">
-        <BotaoDeEnviar variante="secundario" enviando="Saindo…">
+        <BotaoDeEnviar enviando="Saindo…">
           Sair
         </BotaoDeEnviar>
       </form>
@@ -70,7 +70,7 @@ async function PainelDaEmpresa({ quem }: { quem: Quem }) {
         </p>
       ) : (
         <ul className="grid gap-3">
-          {vagas.map((vaga) => (
+          {vagas.map((vaga: { id: string; titulo: string; _count: { candidaturas: number } }) => (
             <li
               key={vaga.id}
               className={`${CARTAO} flex flex-wrap items-center justify-between gap-2 pr-4`}
@@ -90,7 +90,7 @@ async function PainelDaEmpresa({ quem }: { quem: Quem }) {
                   id vai escondido — ele diz QUAL vaga, nunca SE pode. */}
               <form action={arquivar} className="pb-3.5 pl-4 sm:pb-0 sm:pl-0">
                 <input type="hidden" name="id" value={vaga.id} />
-                <BotaoDeEnviar variante="perigo" enviando="Arquivando…">
+                <BotaoDeEnviar enviando="Arquivando…">
                   Arquivar
                 </BotaoDeEnviar>
               </form>
@@ -115,7 +115,11 @@ async function PainelDaCandidata({ quem }: { quem: Quem }) {
         </p>
       ) : (
         <ul className="grid gap-3">
-          {candidaturas.map((c) => (
+          {candidaturas.map((c: {
+            id: string;
+            vaga: { id: string; titulo: string; empresa: string };
+            criadaEm: Date;
+          }) => (
             <li key={c.id} className={CARTAO}>
               <Link href={`/vagas/${c.vaga.id}`} className={LINK_DO_CARTAO}>
                 <span className="font-semibold">{c.vaga.titulo}</span>

@@ -2,6 +2,8 @@ import MuralDeEsqueleto from "@/components/MuralDeEsqueleto";
 import MuralDeVagas from "@/components/MuralDeVagas";
 import { listarVagas } from "@/lib/api";
 import { Suspense } from "react";
+import { podeArquivar } from "@/lib/permissoes";
+import { usuarioAtual } from "@/lib/sessao";
 
 export default async function Vagas() {
   const vagas = await listarVagas();
@@ -15,3 +17,4 @@ export default async function Vagas() {
     </section>
   );
 }
+

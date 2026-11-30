@@ -46,7 +46,7 @@ export async function criarVaga(estadoAnterior: Estado, dados: FormData): Promis
 
    const empresa = await buscarEmpresa(quem.empresaSlug);
   if (!empresa) {
-    return { ok: false, erros: { empresaSlug: "Essa empresa não está cadastrada." }, valores };
+    return { ok: false, erros: {}, valores, mensagem: "Sua empresa não está cadastrada." };
   }
 
   const vaga: Vaga = {
@@ -55,7 +55,8 @@ export async function criarVaga(estadoAnterior: Estado, dados: FormData): Promis
     empresa: empresa.nome,
     empresaSlug: empresa.slug,
   };
-  await guardarVaga(vaga);
+    await guardarVaga(vaga, quem.id);
+
 
   revalidatePath("/");
   revalidatePath("/vagas");
