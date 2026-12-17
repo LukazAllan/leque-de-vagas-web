@@ -26,7 +26,7 @@ export default async function EditarEmpresa({ params }: Props) {
       <section>
         <h1>Editar {empresa.nome}</h1>
         <p>Só quem fala pela {empresa.nome} edita este perfil.</p>
-        <p>
+        <p className="voltar">
           <Link href={`/empresas/${empresa.slug}`}>← voltar para a empresa</Link>
         </p>
       </section>

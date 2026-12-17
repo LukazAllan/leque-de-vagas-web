@@ -13,8 +13,8 @@ export default function AreaDeTexto({ rotulo, erro, className = "", ...props }: 
   const idDoErro = `${id}-erro`;
 
   return (
-    <div className="grid gap-1">
-      <label htmlFor={id} className="text-sm text-suave">
+    <div className="campo">
+      <label htmlFor={id} className="campo-rotulo">
         {rotulo}
       </label>
       <textarea
@@ -22,11 +22,11 @@ export default function AreaDeTexto({ rotulo, erro, className = "", ...props }: 
         rows={5}
         aria-invalid={erro ? true : undefined}
         aria-describedby={erro ? idDoErro : undefined}
-        className={`rounded-lg border border-borda-campo bg-superficie px-3 py-2.5 aria-[invalid=true]:border-erro ${className}`}
+        className={`campo-entrada ${className}`.trim()}
         {...props}
       />
       {erro && (
-        <p id={idDoErro} className="m-0 text-sm text-erro">
+        <p id={idDoErro} className="campo-erro">
           {erro}
         </p>
       )}

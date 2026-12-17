@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { listarEmpresas, buscarEmpresa, listarVagas } from "@/lib/api";
-import * as api from "@/lib/api";
 import AbasDaEmpresa from "@/components/AbasDaEmpresa";
 type Props = { params: Promise<{ slug: string }> };
 
@@ -19,12 +17,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-
-
-  export async function generateStaticParams() {
-    const slug = await api.listarEmpresas();
-    return slug.map((empresa) => ({slug: empresa.slug}))
-  }
+export async function generateStaticParams() {
+  const empresas = await listarEmpresas();
+  return empresas.map((empresa) => ({ slug: empresa.slug }));
+}
 
 export default async function PaginaDaEmpresa({ params }: Props) {
   // await params: igualzinho à aula 02. A fronteira não mudou isso.

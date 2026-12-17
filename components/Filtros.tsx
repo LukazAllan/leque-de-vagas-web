@@ -18,24 +18,24 @@ export default function Filtros({
   // Nenhum useState aqui. Este componente não lembra de nada: ele mostra o
   // que recebe e avisa quando alguém mexe.
   return (
-    <div className="my-4 grid gap-3">
-      {/* O rótulo continua, escondido: o sr-only agora é do Tailwind. */}
+    <div className="filtros">
+      {/* Rótulo visualmente oculto para leitores de tela. */}
       <label className="sr-only" htmlFor="busca">
         Buscar vaga
       </label>
       <input
         id="busca"
         type="search"
+        className="campo-entrada"
         placeholder="Buscar por título ou empresa"
         value={busca}
         // sem este onChange o campo não deixa digitar
         onChange={(e) => aoMudarBusca(e.target.value)}
-        className="rounded-lg border border-borda-campo bg-superficie px-3 py-2.5"
       />
 
       {/* role="group" com nome: o leitor de tela diz "Filtrar por área,
           grupo" ao chegar nos chips — e não sete botões soltos. */}
-      <div role="group" aria-label="Filtrar por área" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Filtrar por área" className="chips">
         {areas.map((nome) => (
           <button
             key={nome}
@@ -44,7 +44,7 @@ export default function Filtros({
             // "pressionado" no ligado — e o estilo sai do MESMO atributo.
             aria-pressed={nome === area}
             onClick={() => aoMudarArea(nome)}
-            className="rounded-full border border-borda px-3 py-1.5 text-suave aria-pressed:border-principal aria-pressed:font-semibold aria-pressed:text-principal"
+            className="chip"
           >
             {nome}
           </button>

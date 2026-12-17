@@ -17,7 +17,7 @@ export default async function PublicarVaga() {
       <section>
         <h1>Publicar uma vaga</h1>
         <p>Só quem publica por uma empresa pode abrir vaga aqui.</p>
-        <p>
+        <p className="voltar">
           <Link href="/vagas">← todas as vagas</Link>
         </p>
       </section>

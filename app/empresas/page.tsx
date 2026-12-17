@@ -1,9 +1,6 @@
-import MuralDeEmpresas from "@/components/MuralDeEmpresas";
-import MuralDeEsqueleto from "@/components/MuralDeEsqueleto";
-import { listarEmpresas, listarVagas } from "@/lib/api";
-import { Suspense } from "react";
-import type { Metadata } from "next";
 import Link from "next/link";
+import { listarEmpresas, listarVagas } from "@/lib/api";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Empresas · Leque de Vagas",
@@ -18,9 +15,7 @@ export default async function Empresas() {
 
   return (
     <section>
-      <h1>Empresas</h1>
-
-      <ul className="grid gap-3">
+      <ul className="lista">
         {empresas.map((empresa) => {
           /* A contagem é conta, feita no servidor, e não um campo do JSON:
              número guardado desencontra do array na primeira vaga nova. */
@@ -29,14 +24,10 @@ export default async function Empresas() {
           ).length;
 
           return (
-            <li
-              key={empresa.slug}
-              className="rounded-xl border border-borda transition-colors hover:border-borda-campo"
-            >
-              <Link href={`/empresas/${empresa.slug}`} className="block px-4 py-3.5 no-underline">
-                <span className="font-semibold">{empresa.nome}</span>
-                {/* A linha de baixo era #a1a1aa: 2,56 : 1 no claro. */}
-                <span className="block text-sm text-suave">
+            <li key={empresa.slug} className="cartao">
+              <Link href={`/empresas/${empresa.slug}`} className="cartao-link">
+                <span className="cartao-titulo">{empresa.nome}</span>
+                <span className="cartao-descricao">
                   {quantas === 1 ? "1 vaga aberta" : `${quantas} vagas abertas`}
                 </span>
               </Link>

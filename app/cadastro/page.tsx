@@ -6,9 +6,9 @@ export const metadata: Metadata = { title: "Criar conta · Leque de Vagas" };
 
 export default function Cadastro() {
   return (
-    <section>
+    <section className="pagina pagina-estreita">
       <h1>Criar conta</h1>
-      <p className="text-suave">
+      <p>
         A conta é de candidata: é com ela que você se candidata às vagas. Quem
         publica por uma empresa recebe a conta do time do Leque de Vagas.
       </p>

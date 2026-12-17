@@ -5,6 +5,5 @@ export default function LayoutInstitucional({
 }: {
   children: React.ReactNode;
 }) {
-  // 60 caracteres por linha: o texto longo fica fácil de ler.
-  return <article className="max-w-[60ch]">{children}</article>;
+  return <article className="texto-legal">{children}</article>;
 }

@@ -29,7 +29,7 @@ export default async function Home() {
             para quem está começando.
           </p>
           <div className="hero-actions">
-            <Link className="button button-primary" href="#vagas">
+            <Link className="button button-primary" href="/vagas">
               Encontrar minha vaga <span aria-hidden="true">↗</span>
             </Link>
             <Link className="button button-text" href="/sobre">

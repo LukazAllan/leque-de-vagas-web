@@ -14,7 +14,7 @@ export default function FormularioDaEmpresa({ empresa }: { empresa: Empresa }) {
   const { valores, erros } = estado;
 
   return (
-    <form action={acaoDoForm} className="grid max-w-xl gap-4" noValidate>
+    <form action={acaoDoForm} className="formulario" noValidate>
       <Campo rotulo="Nome" name="nome" defaultValue={valores.nome ?? empresa.nome} erro={erros.nome} />
       <AreaDeTexto
         rotulo="Sobre"
@@ -29,14 +29,13 @@ export default function FormularioDaEmpresa({ empresa }: { empresa: Empresa }) {
         defaultValue={valores.site ?? empresa.site}
         erro={erros.site}
       />
-      <div>
-        <BotaoDeEnviar enviando="Salvando…">Salvar</BotaoDeEnviar>
-      </div>
-      {estado.mensagem && (
-        <p role="status" className={`m-0 text-sm ${estado.ok ? "text-sucesso" : "text-erro"}`}>
-          {estado.mensagem}
-        </p>
-      )}
+      <BotaoDeEnviar enviando="Salvando…">Salvar</BotaoDeEnviar>
+      {estado.mensagem &&
+        (estado.ok ? (
+          <p role="status" className="ok">{estado.mensagem}</p>
+        ) : (
+          <p role="status" className="erro">{estado.mensagem}</p>
+        ))}
     </form>
   );
 }

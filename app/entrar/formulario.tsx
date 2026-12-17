@@ -11,7 +11,7 @@ export default function FormularioDeEntrada() {
   const { valores, erros } = estado;
 
   return (
-    <form action={acaoDoForm} className="grid max-w-sm gap-4" noValidate>
+    <form action={acaoDoForm} className="formulario" noValidate>
       {/* O Campo liga rótulo, entrada e erro (aula 08): o leitor de tela diz
           "inválido" e lê a frase do erro logo depois do nome do campo. */}
       <Campo
@@ -29,11 +29,9 @@ export default function FormularioDeEntrada() {
         autoComplete="current-password"
         erro={erros.senha}
       />
-      <div>
-        <BotaoDeEnviar enviando="Entrando…">Entrar</BotaoDeEnviar>
-      </div>
+      <BotaoDeEnviar enviando="Entrando…">Entrar</BotaoDeEnviar>
       {estado.mensagem && (
-        <p role="alert" className="m-0 text-sm text-erro">
+        <p role="alert" className="erro">
           {estado.mensagem}
         </p>
       )}

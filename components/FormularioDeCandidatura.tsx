@@ -11,7 +11,6 @@ const HABILIDADES = ["HTML", "CSS", "JavaScript", "React", "SQL"];
 export default function FormularioDeCandidatura({ vaga }: { vaga: Vaga }) {
   const [estado, acaoDoForm] = useActionState(enviarCandidatura, ESTADO_INICIAL);
 
-
   // A tela de sucesso da aula 03 continua existindo. O que mudou é quem a
   // liga: era um useState local, agora é o `ok` que veio do servidor.
   if (estado.ok) {
@@ -34,7 +33,8 @@ export default function FormularioDeCandidatura({ vaga }: { vaga: Vaga }) {
 
       {/* A LISTA. Vários checkboxes com o MESMO name — do outro lado,
           dados.getAll("habilidades"). É a forma que funciona sem JS. */}
-      <fieldset><legend>Habilidades</legend>
+      <fieldset>
+        <legend>Habilidades</legend>
         {HABILIDADES.map((h) => (
           <label key={h} className="caixa">
             <input
@@ -49,7 +49,9 @@ export default function FormularioDeCandidatura({ vaga }: { vaga: Vaga }) {
       </fieldset>
       {estado.erros.habilidades && <p className="erro">{estado.erros.habilidades}</p>}
 
-      <BotaoDeEnviar>Enviar candidatura</BotaoDeEnviar>
+      <div className="botoes">
+        <BotaoDeEnviar>Enviar candidatura</BotaoDeEnviar>
+      </div>
       {estado.mensagem && (
         <p role="alert" className="erro">
           {estado.mensagem}

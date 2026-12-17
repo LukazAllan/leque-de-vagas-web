@@ -1,16 +1,16 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { listarVagas, buscarVaga,buscarVagaNoBanco } from "@/lib/api";
+import { listarVagas, buscarVaga, buscarVagaNoBanco } from "@/lib/api";
 import BotaoCopiarLink from "@/components/BotaoCopiarLink";
 import DescricaoDaVaga from "@/components/DescricaoDaVaga";
 import FormularioDeCandidatura from "@/components/FormularioDeCandidatura";
 
 type Props = { params: Promise<{ id: string }> };
 
-export async function generateStaticParams(){
+export async function generateStaticParams() {
   const vagas = await listarVagas();
-  return vagas.map((vaga) => ({id: String(vaga.id)}))
+  return vagas.map((vaga) => ({ id: String(vaga.id) }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -24,21 +24,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: vaga.descricao.slice(0, 150),
   };
 }
-export default async function PaginaDaVaga({ params }: {params: Promise<{ id: string }>;}) 
-  {
+export default async function PaginaDaVaga({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const [vaga, noBanco] = await Promise.all([buscarVaga(id), buscarVagaNoBanco(id)]);
   if (!vaga) {
     notFound();
   }
-  //const vaga = vagas.find((v) => v.id === id);
-
 
   return (
     <article className="vaga">
-      
       <h1>{vaga.titulo}</h1>
-      <p>
+      <p className="detalhes">
         <Link href={`/empresas/${vaga.empresaSlug}`}>{vaga.empresa}</Link>
         {" · "}
         {vaga.area} · {vaga.senioridade} · {vaga.local}
@@ -73,7 +69,7 @@ export default async function PaginaDaVaga({ params }: {params: Promise<{ id: st
         </p>
       )}
 
-      <p>
+      <p className="voltar">
         <Link href="/vagas">← todas as vagas</Link>
       </p>
     </article>
