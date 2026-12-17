@@ -24,7 +24,7 @@ export default function DescricaoDaVaga({ texto }: { texto: string }) {
       {!cabeInteira && (
         // setAberta(!aberta) — nunca "aberta = !aberta".
         // Mexer na variável na mão não avisa o React de nada.
-        <button type="button" onClick={() => setAberta(!aberta)}>
+        <button type="button" className="botao botao-secundario" onClick={() => setAberta(!aberta)}>
           {aberta ? "ver menos ▲" : "ver mais ▼"}
         </button>
       )}

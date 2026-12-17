@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import type * as tipos from "@/lib/tipos";
+import type { Vaga } from "@/lib/tipos";
 
 export default function AbasDaEmpresa({
   sobre,
   vagas,
 }: {
   sobre: string;
-  vagas: tipos.Vaga[];
+  vagas: Vaga[];
 }) {
   const [aba, setAba] = useState("sobre");
 
@@ -39,8 +39,10 @@ export default function AbasDaEmpresa({
       ) : (
         <ul className="lista">
           {vagas.map((vaga) => (
-            <li key={vaga.id}>
-              <Link href={`/vagas/${vaga.id}`}>{vaga.titulo}</Link>
+            <li key={vaga.id} className="cartao">
+              <Link href={`/vagas/${vaga.id}`} className="cartao-link">
+                <span className="cartao-titulo">{vaga.titulo}</span>
+              </Link>
             </li>
           ))}
         </ul>

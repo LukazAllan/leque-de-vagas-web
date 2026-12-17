@@ -8,7 +8,10 @@ export default function Rodape() {
         Leque de Vagas
       </Link>
       <span>© 2026 Leque de Vagas. Um bom começo para o seu próximo passo.</span>
-      <nav className="footer-links" aria-label="Links institucionais">
+      <nav className="footer-links" aria-label="Links do rodapé">
+        <Link href="/vagas">Vagas</Link>
+        <Link href="/empresas">Empresas</Link>
+        <Link href="/entrar">Entrar</Link>
         <Link href="/sobre">Sobre</Link>
         <Link href="/termos">Termos</Link>
         <Link href="/privacidade">Privacidade</Link>

@@ -1,12 +1,40 @@
-import MuralDeEmpresas from "@/components/MuralDeEmpresas";
-import { listarEmpresas } from "@/lib/api";
+import Link from "next/link";
+import { listarEmpresas, listarVagas } from "@/lib/api";
+import type { Metadata } from "next";
 
-export default async function PaginaEmpresas(){
-  const empresas = await listarEmpresas();
+export const metadata: Metadata = {
+  title: "Empresas · Leque de Vagas",
+  description:
+    "As empresas que publicam vagas para quem está migrando para tecnologia.",
+}
+
+export default async function Empresas() {
+  /* As duas buscas não dependem uma da outra: pedir em paralelo custa o tempo
+     da mais lenta, e não a soma das duas. */
+  const [empresas, vagas] = await Promise.all([listarEmpresas(), listarVagas()]);
+
   return (
-    <>
-      <h1>Encontre sua próxima oportunidade.</h1>
-      <MuralDeEmpresas empresas={empresas} />
-    </>
+    <section>
+      <ul className="lista">
+        {empresas.map((empresa) => {
+          /* A contagem é conta, feita no servidor, e não um campo do JSON:
+             número guardado desencontra do array na primeira vaga nova. */
+          const quantas = vagas.filter(
+            (vaga) => vaga.empresaSlug === empresa.slug,
+          ).length;
+
+          return (
+            <li key={empresa.slug} className="cartao">
+              <Link href={`/empresas/${empresa.slug}`} className="cartao-link">
+                <span className="cartao-titulo">{empresa.nome}</span>
+                <span className="cartao-descricao">
+                  {quantas === 1 ? "1 vaga aberta" : `${quantas} vagas abertas`}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
