@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { listarEmpresas, buscarEmpresa, listarVagas } from "@/lib/api";
 import AbasDaEmpresa from "@/components/AbasDaEmpresa";
-type Props = { params: Promise<{ slug: string }> };
+import { buscarEmpresa, listarEmpresas, listarVagas } from "@/lib/api";
 
-// A pasta é [slug], então a chave é `slug`. Mesma regra da página da vaga.
+type Props = PageProps<"/empresas/[slug]">;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -23,7 +23,6 @@ export async function generateStaticParams() {
 }
 
 export default async function PaginaDaEmpresa({ params }: Props) {
-  // await params: igualzinho à aula 02. A fronteira não mudou isso.
   const { slug } = await params;
 
   /* As duas buscas não dependem uma da outra, então podem acontecer AO MESMO
@@ -44,13 +43,29 @@ export default async function PaginaDaEmpresa({ params }: Props) {
   );
 
   return (
-    <section>
-      <h1>{empresa.nome}</h1>
+    <section className="entrar">
+      <header className="empresa-cabecalho">
+        <span className="marca-empresa" aria-hidden="true">
+          {empresa.nome.charAt(0)}
+        </span>
+        <div>
+          <p className="pagina-numero">Perfil da empresa</p>
+          <h1>{empresa.nome}</h1>
+          <a href={empresa.site} target="_blank" rel="noreferrer">
+            {empresa.site.replace(/^https?:\/\//, "")} ↗
+          </a>
+        </div>
+      </header>
 
-      {/* AbasDaEmpresa continua cliente e continua com useState("sobre"). A
-          aula 03 fica inteira de pé: só a origem dos dados mudou. */}
-      <AbasDaEmpresa sobre={empresa.sobre} vagas={vagasDaEmpresa} />
+      <div className="painel-branco">
+        <AbasDaEmpresa sobre={empresa.sobre} vagas={vagasDaEmpresa} />
+      </div>
+
+      <p className="painel-linha" style={{ marginTop: 26 }}>
+        <Link href="/empresas">← todas as empresas</Link>
+        {" · "}
+        <Link href="/vagas">ver vagas abertas</Link>
+      </p>
     </section>
   );
 }
-
