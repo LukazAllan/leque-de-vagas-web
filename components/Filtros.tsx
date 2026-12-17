@@ -1,3 +1,6 @@
+// Sem "use client": quem importa este arquivo já é de cliente.
+// A linha marca a porta, não cada móvel da casa.
+
 export default function Filtros({
   busca,
   aoMudarBusca,
@@ -16,25 +19,32 @@ export default function Filtros({
   // que recebe e avisa quando alguém mexe.
   return (
     <div className="filtros">
+      {/* Rótulo visualmente oculto para leitores de tela. */}
       <label className="sr-only" htmlFor="busca">
         Buscar vaga
       </label>
       <input
         id="busca"
         type="search"
+        className="campo-entrada"
         placeholder="Buscar por título ou empresa"
         value={busca}
         // sem este onChange o campo não deixa digitar
         onChange={(e) => aoMudarBusca(e.target.value)}
       />
 
-      <div className="chips">
+      {/* role="group" com nome: o leitor de tela diz "Filtrar por área,
+          grupo" ao chegar nos chips — e não sete botões soltos. */}
+      <div role="group" aria-label="Filtrar por área" className="chips">
         {areas.map((nome) => (
           <button
             key={nome}
             type="button"
-            className={nome === area ? "chip ativo" : "chip"}
+            // Botão que liga e desliga é aria-pressed. O leitor de tela diz
+            // "pressionado" no ligado — e o estilo sai do MESMO atributo.
+            aria-pressed={nome === area}
             onClick={() => aoMudarArea(nome)}
+            className="chip"
           >
             {nome}
           </button>

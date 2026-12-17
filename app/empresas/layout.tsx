@@ -4,7 +4,7 @@ export default function LayoutEmpresas({
   children: React.ReactNode;
 }) {
   return (
-    <section className="area-vagas">
+    <section className="pagina">
       <p className="secao">Empresas</p>
       {children}
     </section>

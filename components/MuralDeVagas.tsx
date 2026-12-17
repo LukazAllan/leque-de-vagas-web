@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Filtros from "./Filtro";
-import CardDeVaga from "./CardDeVagas";
+import Filtros from "./Filtros";
+import CardDeVaga from "./CardDeVaga";
 import type { Vaga } from "@/lib/tipos";
 
 export default function MuralDeVagas({ vagas }: { vagas: Vaga[] }) {

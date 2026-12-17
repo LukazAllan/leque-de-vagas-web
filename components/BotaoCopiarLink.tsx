@@ -7,6 +7,7 @@ export default function BotaoCopiarLink({ titulo }: { titulo: string }) {
   return (
     <button
       type="button"
+      className="botao botao-secundario"
       onClick={() => {
         // location e navigator só existem no navegador.
         // É a segunda razão de este arquivo ser de cliente.

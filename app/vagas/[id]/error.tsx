@@ -11,7 +11,9 @@ export default function VagaIdError({
     <div className="aviso">
       <h2>Não consegui carregar esta vaga</h2>
       <p>Pode ter sido instabilidade. Tente de novo.</p>
-      <button onClick={() => retry()}>Tentar de novo</button>
+      <button type="button" className="botao botao-secundario" onClick={() => retry()}>
+        Tentar de novo
+      </button>
     </div>
   );
 }     
